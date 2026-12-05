@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InMail & Sourcing Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a calm recruiter's desk tool, clear and quick, no decoration.
+   IDEA: a journal page: setup ledger on top, two working sheets below.
+   PICTURE: the working tool itself: inputs left, the drafted InMail / search strings right.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8; Spectral headings, Inter text.
+   LAYOUT: setup band full width, role chips, then a two-column workspace that stacks under 860px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ebeaf3);--mute:light-dark(#5d5a66,#a3a2b5);
+--line:light-dark(#e3e2ea,#262840);--soft:light-dark(#f5f5f9,#151729);--acc:light-dark(#1d2bd8,#8f99ff);
+--accInk:light-dark(#ffffff,#0d0e18);--accSoft:light-dark(#eceefe,#1b1f45);--warn:light-dark(#a3360b,#ffab7a);--ok:light-dark(#0b7a43,#6ee0a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.setup{background:var(--soft);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.sub{color:var(--mute);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.roles{margin-top:18px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+button.pri:disabled{opacity:.55;cursor:wait}
+button.ghost{border-color:transparent;background:transparent;color:var(--mute)}
+button.sm{min-height:36px;font-size:13px;padding:0 12px}
+.save{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chip{border-radius:999px;min-height:40px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);padding:0 14px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.field{margin-bottom:14px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
+.meta .over{color:var(--warn);font-weight:600}
+.out{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.out.empty{color:var(--mute);background:var(--soft);border-style:dashed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linkline{font-size:14px;color:var(--mute);margin:-4px 0 14px;overflow-wrap:anywhere}
+.linkline a{color:var(--acc)}
+.sec{margin:0 0 18px}
+.sec h3{font-size:14px;font-weight:600;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--accSoft);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:14px}
+.tag.alt{background:var(--soft);border:1px solid var(--line)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.bool{margin-bottom:14px}
+.bool p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.err{color:var(--warn);font-size:14px;margin-top:8px}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+[hidden]{display:none!important}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rrow{grid-template-columns:minmax(0,1fr) auto}.rrow input:nth-child(2){grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+
+<section class="band setup" aria-labelledby="cfgTitle">
+ <div class="wrap">
+  <div class="top">
+   <h1 id="cfgTitle">InMail &amp; Sourcing Desk</h1>
+   <span class="save" id="saveState" aria-live="polite">Loading your setup…</span>
+  </div>
+  <div class="grid2">
+   <div><label for="coName">Company name</label><input id="coName" autocomplete="organization"></div>
+   <div><label for="coSite">Company website</label><input id="coSite" inputmode="url" placeholder="https://"></div>
+   <div><label for="me">Your name (for the sign-off)</label><input id="me" placeholder="e.g. Alex"></div>
+  </div>
+  <div class="roles">
+   <label>Roles you are hiring for (enter each JD link once; it is reused automatically)</label>
+   <div id="roleRows"></div>
+   <button class="sm" id="addRole" type="button">+ Add role</button>
+  </div>
+ </div>
+</section>
+
+<main class="band">
+ <div class="wrap">
+  <label>Working on</label>
+  <div class="chips" id="chips" role="group" aria-label="Choose role"></div>
+  <p class="linkline" id="linkLine"></p>
+
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" id="tInmail" aria-selected="true" aria-controls="pInmail">InMail drafter</button>
+   <button class="tab" role="tab" id="tSrc" aria-selected="false" aria-controls="pSrc">Sourcing insights</button>
+  </div>
+
+  <div class="work">
+   <div>
+    <div class="field">
+     <label for="jd">Job description (remembered for this role)</label>
+     <textarea id="jd" rows="9" placeholder="Paste the JD here. It stays saved with the selected role."></textarea>
+    </div>
+    <div id="inInputs">
+     <div class="field">
+      <label for="cand">Candidate experience (paste their LinkedIn profile text)</label>
+      <textarea id="cand" rows="9" placeholder="Name, headline, About, and Experience sections…"></textarea>
+     </div>
+     <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="field"><label for="tone">Tone</label>
+       <select id="tone"><option value="warm">Warm and friendly</option><option value="direct">Direct and concise</option><option value="formal">Professional</option></select></div>
+      <div class="field"><label for="len">Length</label>
+       <select id="len"><option value="short">Short (about 500 to 700 characters)</option><option value="std">Standard (about 800 to 1,100)</option></select></div>
+     </div>
+     <button class="pri" id="goMail" type="button">Draft InMail</button>
+     <div class="err" id="mailErr" hidden></div>
+    </div>
+    <div id="srcInputs" hidden>
+     <button class="pri" id="goSrc" type="button">Get titles, skills and Boolean strings</button>
+     <p class="hint">Uses the JD above. Results are kept per role until you regenerate.</p>
+     <div class="err" id="srcErr" hidden></div>
+    </div>
+   </div>
+
+   <div>
+    <section id="pInmail" role="tabpanel" aria-labelledby="tInmail">
+     <div class="out empty" id="mailEmpty">Your InMail appears here, with a subject line, and personalized to the candidate's experience. It always includes the JD link, your company website, and an ask for a quick chat.</div>
+     <div class="out" id="mailOut" hidden>
+      <div class="field">
+       <label for="subj">Subject</label>
+       <input id="subj">
+       <div class="meta"><span id="subjCount"></span><button class="sm ghost" data-copy="subj" type="button">Copy subject</button></div>
+      </div>
+      <div class="field">
+       <label for="body">Message</label>
+       <textarea id="body" rows="14"></textarea>
+       <div class="meta"><span id="bodyCount"></span><button class="sm ghost" data-copy="body" type="button">Copy message</button></div>
+      </div>
+      <div class="row">
+       <button class="pri sm" id="copyAll" type="button">Copy subject + message</button>
+       <button class="sm" id="regen" type="button">Regenerate</button>
+       <button class="sm" id="shorter" type="button">Make shorter</button>
+      </div>
+      <p class="hint" id="matchNote"></p>
+     </div>
+    </section>
+    <section id="pSrc" role="tabpanel" aria-labelledby="tSrc" hidden>
+     <div class="out empty" id="srcEmpty">Paste a JD and press the button. You'll get best-fit and similar job titles, must-have and nice-to-have skills, and ready-to-copy Boolean strings for LinkedIn and Recruiter.</div>
+     <div class="out" id="srcOut" hidden></div>
+    </section>
+   </div>
+  </div>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LS='inmailDesk.v1';
+const SUBJ_MAX=200, BODY_MAX=1900;
+const uid=()=>Math.random().toString(36).slice(2,10);
+let cfg={company:'',website:'',me:'',roles:[],active:null};
+let local={insights:{},cand:''};
+let dbRef=null, saveTimer=null, writing=false, pending=false, sample=null;
+
+/* ---------- storage ---------- */
+function readLocal(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){if(v.cfg)cfg=Object.assign(cfg,v.cfg);if(v.local)local=Object.assign(local,v.local);}}catch(e){}}
+function writeLocal(){try{localStorage.setItem(LS,JSON.stringify({cfg,local}))}catch(e){}}
+function setState(t){$('saveState').textContent=t}
+function queueSave(){writeLocal();clearTimeout(saveTimer);setState('Saving…');saveTimer=setTimeout(flush,700)}
+async function flush(){
+ if(!dbRef){setState('Saved in this browser');return}
+ if(writing){pending=true;return}
+ writing=true;
+ try{await dbRef.set(JSON.parse(JSON.stringify(cfg)));setState('Setup saved')}
+ catch(e){setState('Saved in this browser only')}
+ writing=false;if(pending){pending=false;flush()}
+}
+
+/* ---------- roles / config UI ---------- */
+const role=()=>cfg.roles.find(r=>r.id===cfg.active)||null;
+function renderRoles(){
+ const box=$('roleRows');box.textContent='';
+ if(!cfg.roles.length){const p=document.createElement('p');p.className='hint';p.textContent='No roles yet. Add one with its title and JD link.';box.append(p)}
+ cfg.roles.forEach(r=>{
+  const row=document.createElement('div');row.className='rrow';
+  const t=document.createElement('input');t.value=r.title;t.placeholder='Role title, e.g. Senior Backend Engineer';t.setAttribute('aria-label','Role title');
+  const l=document.createElement('input');l.value=r.link;l.placeholder='JD link (https://…)';l.inputMode='url';l.setAttribute('aria-label','JD link for '+(r.title||'role'));
+  const d=document.createElement('button');d.type='button';d.className='sm ghost';d.textContent='Remove';d.setAttribute('aria-label','Remove role '+(r.title||''));
+  t.oninput=()=>{r.title=t.value;renderChips();queueSave()};
+  l.oninput=()=>{r.link=l.value.trim();renderLink();queueSave()};
+  d.onclick=()=>{
+   if(d.dataset.arm){cfg.roles=cfg.roles.filter(x=>x!==r);delete local.insights[r.id];if(cfg.active===r.id)cfg.active=cfg.roles[0]?.id||null;renderAll();queueSave()}
+   else{d.dataset.arm='1';d.textContent='Confirm remove';setTimeout(()=>{if(d.isConnected){delete d.dataset.arm;d.textContent='Remove'}},3000)}
+  };
+  row.append(t,l,d);box.append(row);
+ });
+}
+function renderChips(){
+ const box=$('chips');box.textContent='';
+ if(!cfg.roles.length){const s=document.createElement('span');s.className='sub';s.textContent='Add a role in the setup above to start.';box.append(s);return}
+ cfg.roles.forEach(r=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';
+  b.textContent=r.title||'Untitled role';b.setAttribute('aria-pressed',String(r.id===cfg.active));
+  b.onclick=()=>{cfg.active=r.id;renderChips();loadRole();queueSave()};box.append(b);
+ });
+}
+function renderLink(){
+ const r=role(),p=$('linkLine');p.textContent='';
+ if(!r){return}
+ const add=(lab,url)=>{p.append(lab);if(/^https:\/\//i.test(url)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=url;p.append(a)}else{const s=document.createElement('span');s.style.color='var(--warn)';s.textContent=url?url+' (should start with https://)':'not set yet, add it in the setup above';p.append(s)}};
+ add('JD link: ',r.link);p.append('  ·  ');add('Website: ',cfg.website);
+}
+function loadRole(){const r=role();$('jd').value=r?.jd||'';renderLink();renderInsights()}
+function renderAll(){
+ $('coName').value=cfg.company;$('coSite').value=cfg.website;$('me').value=cfg.me||'';
+ if(!role()&&cfg.roles.length)cfg.active=cfg.roles[0].id;
+ renderRoles();renderChips();loadRole();$('cand').value=local.cand||'';
+}
+$('coName').oninput=e=>{cfg.company=e.target.value;queueSave()};
+$('coSite').oninput=e=>{cfg.website=e.target.value.trim();renderLink();queueSave()};
+$('me').oninput=e=>{cfg.me=e.target.value;queueSave()};
+$('addRole').onclick=()=>{const r={id:uid(),title:'',link:'',jd:''};cfg.roles.push(r);cfg.active=r.id;renderAll();queueSave();$('roleRows').lastChild.querySelector('input').focus()};
+$('jd').oninput=e=>{const r=role();if(r){r.jd=e.target.value;queueSave()}};
+$('cand').oninput=e=>{local.cand=e.target.value;writeLocal()};
+
+/* ---------- tabs ---------- */
+function tab(which){
+ const m=which==='mail';
+ $('tInmail').setAttribute('aria-selected',m);$('tSrc').setAttribute('aria-selected',!m);
+ $('pInmail').hidden=!m;$('pSrc').hidden=m;$('inInputs').hidden=!m;$('srcInputs').hidden=m;
+}
+$('tInmail').onclick=()=>tab('mail');$('tSrc').onclick=()=>tab('src');
+
+/* ---------- helpers ---------- */
+async function copy(text,btn){
+ const old=btn.textContent;
+ try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Select and copy manually'}
+ setTimeout(()=>btn.textContent=old,1400);
+}
+function busy(btn,on,label){btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.innerHTML='<span class="spin"></span>'+label}else btn.textContent=btn.dataset.l||btn.textContent}
+function showErr(id,msg){$(id).textContent=msg;$(id).hidden=!msg}
+function precheck(errId,needCand){
+ if(!sample){showErr(errId,'Asking Claude is not available in this view. Open the page on claude.ai while signed in.');return false}
+ const r=role();
+ if(!r){showErr(errId,'Add a role in the setup first.');return false}
+ if($('jd').value.trim().length<80){showErr(errId,'Paste the job description first.');return false}
+ if(needCand&&$('cand').value.trim().length<40){showErr(errId,'Paste the candidate\'s experience first.');return false}
+ if(needCand&&!r.link){showErr(errId,'Add the JD link for "'+(r.title||'this role')+'" in the setup above.');return false}
+ showErr(errId,'');return true;
+}
+async function askJSON(prompt,tier){
+ if(typeof sample.json==='function'){return await sample.json(prompt,{modelTier:tier})}
+ const res=await sample(prompt,{modelTier:tier});const t=res.text.replace(/^```(json)?|```$/gm,'').trim();return JSON.parse(t);
+}
+function errText(e){return e&&e.code==='rate_limited'?'Too many requests just now. Wait a moment and try again.':e&&e.code==='not_granted'?'Claude access was not granted for this page.':'Something went wrong drafting this. Please try again.'}
+
+/* ---------- InMail ---------- */
+let lastExtra='';
+function counts(){
+ const s=$('subj').value.length,b=$('body').value.length;
+ $('subjCount').innerHTML='';$('bodyCount').innerHTML='';
+ const a=document.createElement('span');a.textContent=s+' / '+SUBJ_MAX+' characters';if(s>SUBJ_MAX)a.className='over';$('subjCount').append(a);
+ const c=document.createElement('span');c.textContent=b.toLocaleString()+' / '+BODY_MAX.toLocaleString()+' characters'+(b>BODY_MAX?' (over the InMail limit)':'');if(b>BODY_MAX)c.className='over';$('bodyCount').append(c);
+}
+$('subj').oninput=counts;$('body').oninput=counts;
+async function draft(extra){
+ if(!precheck('mailErr',true))return;
+ const r=role(),btn=$('goMail');lastExtra=extra||'';
+ const range=$('len').value==='short'?'500 to 700':'800 to 1,100';
+ const prompt=`You are an expert technical recruiter writing a LinkedIn InMail to a passive candidate.
+Write ONE InMail. Return JSON only: {"subject": string, "body": string, "candidate_first_name": string, "matched_points": [string, string, string]}.
+
+Company: ${cfg.company}
+Company website: ${cfg.website}
+Role title: ${r.title||'(infer from the JD)'}
+JD link: ${r.link}
+Recruiter name for the sign-off: ${cfg.me||'(leave the sign-off as just "Best,")'}
+Tone: ${$('tone').value}
+
+Rules:
+- Subject: under 60 characters, specific to the candidate or role, no clickbait, no emoji.
+- Body: ${range} characters, hard maximum 1,800. Plain text, short paragraphs, no markdown, no bullet symbols, no em dashes.
+- Greet the candidate by first name taken from their profile (if none, use "Hi there,").
+- Reference 2 or 3 SPECIFIC things from the candidate's experience (companies, projects, technologies, scope, achievements) and tie each to what this role needs from the JD. Never invent facts not in the profile.
+- Name the role and ${cfg.company} and one line on why the role is interesting, based on the JD.
+- Include the JD link exactly as given on its own line, introduced naturally (e.g. "Here is the role:").
+- Include the company website exactly as given, inviting them to learn more about ${cfg.company}.
+- End by asking if they would be open to a quick chat (for example 15 minutes this week or next), then the sign-off.
+- matched_points: the 3 profile-to-JD matches you used, each under 12 words.
+${extra?'- Extra instruction: '+extra:''}
+
+JOB DESCRIPTION:
+"""${$('jd').value.trim().slice(0,12000)}"""
+
+CANDIDATE PROFILE / EXPERIENCE:
+"""${$('cand').value.trim().slice(0,12000)}"""`;
+ busy(btn,true,'Drafting…');['regen','shorter'].forEach(i=>$(i).disabled=true);
+ try{
+  const v=await askJSON(prompt,'default');
+  let body=String(v.body||'').replace(/—/g,', ').trim();
+  if(r.link&&!body.includes(r.link))body+='\n\nHere is the role: '+r.link;
+  if(cfg.website&&!body.includes(cfg.website.replace(/^https?:\/\//,'').replace(/\/$/,'')))body+='\nLearn more about '+cfg.company+': '+cfg.website;
+  $('subj').value=String(v.subject||'').trim();$('body').value=body;
+  const pts=Array.isArray(v.matched_points)?v.matched_points.filter(Boolean).map(String):[];
+  $('matchNote').textContent=pts.length?'Personalized on: '+pts.join(' · '):'';
+  $('mailEmpty').hidden=true;$('mailOut').hidden=false;counts();
+ }catch(e){showErr('mailErr',errText(e))}
+ busy(btn,false);['regen','shorter'].forEach(i=>$(i).disabled=false);
+}
+$('goMail').onclick=()=>draft('');
+$('regen').onclick=()=>draft('Write a fresh variation with a different opening line and a different subject from before.');
+$('shorter').onclick=()=>draft('Keep it under 500 characters while keeping the personal references, both links and the chat ask.');
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).value,b));
+$('copyAll').onclick=e=>copy('Subject: '+$('subj').value+'\n\n'+$('body').value,e.currentTarget);
+
+/* ---------- Sourcing insights ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function tagSec(title,items,alt){
+ const s=el('div','sec'),h=el('h3');h.append(el('span',null,title));
+ const list=(items||[]).map(String).filter(Boolean);
+ const b=el('button','sm ghost','Copy');b.type='button';b.onclick=()=>copy(list.join(', '),b);h.append(b);s.append(h);
+ const t=el('div','tags');list.forEach(x=>t.append(el('span','tag'+(alt?' alt':''),x)));s.append(t);return s;
+}
+function renderInsights(){
+ const r=role(),v=r&&local.insights[r.id],out=$('srcOut');
+ out.textContent='';out.hidden=!v;$('srcEmpty').hidden=!!v;if(!v)return;
+ const T=v.titles||{},S=v.skills||{};
+ out.append(tagSec('Best-fit titles',T.best_fit),tagSec('Similar titles',T.similar),tagSec('Adjacent titles (stretch pool)',T.adjacent,true),
+  tagSec('Must-have skills',S.must_have),tagSec('Nice-to-have skills',S.nice_to_have,true));
+ if(v.target_companies&&v.target_companies.length)out.append(tagSec('Companies to source from',v.target_companies,true));
+ const bh=el('div','sec');bh.append(el('h3',null,'Boolean search strings'));
+ (v.boolean||[]).forEach(x=>{
+  const w=el('div','bool'),h=el('h3');h.append(el('span',null,String(x.name||'Search')));
+  const b=el('button','sm ghost','Copy');b.type='button';b.onclick=()=>copy(String(x.query||''),b);h.append(b);
+  w.append(h,el('pre',null,String(x.query||'')));if(x.use)w.append(el('p',null,String(x.use)));bh.append(w);
+ });
+ out.append(bh);
+ if(v.tips)out.append(el('p','hint',String(v.tips)));
+}
+$('goSrc').onclick=async()=>{
+ if(!precheck('srcErr',false))return;
+ const r=role(),btn=$('goSrc');
+ const prompt=`You are a senior technical sourcer. From the job description below, produce sourcing insights. Return JSON only with this shape:
+{"titles":{"best_fit":[6-10 job titles that most closely match],"similar":[6-12 similar or equivalent titles used at other companies, including level variants],"adjacent":[4-8 adjacent titles whose people could realistically do this job]},
+"skills":{"must_have":[6-12 key skills, tools or experience],"nice_to_have":[5-10]},
+"target_companies":[6-12 companies or company types that likely employ such people; may be empty],
+"boolean":[
+ {"name":"Broad","query":"...","use":"one sentence on when to use it"},
+ {"name":"Narrow (high precision)","query":"...","use":"..."},
+ {"name":"Titles + skills","query":"...","use":"..."},
+ {"name":"Title field only (Recruiter job title filter)","query":"...","use":"..."},
+ {"name":"Alternate skill synonyms","query":"...","use":"..."}
+],
+"tips":"one or two sentences of sourcing advice for this role"}
+Boolean rules: valid LinkedIn / LinkedIn Recruiter syntax only: uppercase AND, OR, NOT, parentheses, and straight double quotes around multi-word phrases. No asterisks or wildcards. Group synonyms with OR inside parentheses. Exclude obvious mismatches with NOT (e.g. recruiter, intern, sales where relevant). Keep each string under 900 characters.
+Role title given by the recruiter: ${r.title||'(infer)'}
+Company hiring: ${cfg.company}
+
+JOB DESCRIPTION:
+"""${$('jd').value.trim().slice(0,14000)}"""`;
+ busy(btn,true,'Analyzing JD…');
+ try{const v=await askJSON(prompt,'default');if(!v||typeof v!=='object')throw 0;local.insights[r.id]=v;writeLocal();renderInsights()}
+ catch(e){showErr('srcErr',errText(e))}
+ busy(btn,false);
+};
+
+/* ---------- boot ---------- */
+readLocal();renderAll();setState('Saved in this browser');
+(async()=>{
+ try{sample=await claude.use('sample')}catch(e){sample=null}
+})();
+(async()=>{
+ try{
+  const db=await claude.use('db'),user=await claude.use('user');
+  const id=user&&await user.id();
+  if(!db||!id){setState('Saved in this browser');return}
+  dbRef=db.collection('data/users/'+id).doc('desk-config');
+  const timer=setTimeout(()=>setState('Saved in this browser (sync is slow)'),10000);
+  const snap=await dbRef.get();clearTimeout(timer);
+  if(snap.exists){const d=snap.data()||{};cfg=Object.assign({company:'',website:'',me:'',roles:[],active:null},d);cfg.roles=Array.isArray(cfg.roles)?cfg.roles.map(r=>({id:String(r.id||uid()),title:String(r.title||''),link:String(r.link||''),jd:String(r.jd||'')})):[];writeLocal();renderAll();setState('Setup saved')}
+  else{flush()}
+ }catch(e){setState('Saved in this browser')}
+})();
+}
+</script>
+</body>
+</html>
