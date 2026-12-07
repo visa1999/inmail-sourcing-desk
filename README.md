@@ -2,6 +2,10 @@
 
 A lightweight workspace for turning a job description and candidate background into a tailored recruiting message and a search strategy.
 
+![InMail & Sourcing Desk with a fictional company, Data Engineer role, job description and candidate profile](docs/inmail-workspace.jpg)
+
+*The screenshot shows the standalone setup with fictional data. AI output is not simulated.*
+
 ## What was built
 
 - **Role setup:** save company details, a sign-off, and multiple roles with job descriptions and links.
