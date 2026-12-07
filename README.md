@@ -1,22 +1,21 @@
 # InMail & Sourcing Desk
 
-A single-page tool for recruiters and sourcers:
+A lightweight workspace for turning a job description and candidate background into a tailored recruiting message and a search strategy.
 
-- **Setup** at the top: company name, company website, your name for the sign-off, and a list of roles (title + JD link + saved JD text).
-- **InMail drafter**: paste a candidate's LinkedIn experience and get a personalized InMail (subject + message) that references their experience against the JD, includes the JD link and company website, and asks for a quick chat. Character counts against InMail limits (subject 200, message 1,900), copy buttons, regenerate, make shorter.
-- **Sourcing insights**: best-fit, similar and adjacent job titles, must-have and nice-to-have skills, companies to source from, and ready-to-copy LinkedIn / Recruiter Boolean strings.
+## What was built
 
-## How it runs
+- **Role setup:** save company details, a sign-off, and multiple roles with job descriptions and links.
+- **InMail drafter:** generate a subject and message, check character counts, copy, regenerate or shorten.
+- **Sourcing insights:** suggest related titles, must-have and nice-to-have skills, companies to source from, and LinkedIn Boolean search strings.
 
-Open `index.html` in a modern browser. The project uses HTML, CSS and JavaScript with no build step.
+## Try it
 
-It was built as a Claude artifact and uses the Claude artifact runtime (`claude.use("sample")` to ask Claude, `claude.use("db")` / `claude.use("user")` to save setup to your account). The AI and account-sync features require a compatible Claude Artifact session.
+1. Open `index.html` in a modern browser. There is no install or build step.
+2. Enter fictional company details, add a role, then paste a sample job description and candidate profile to explore the workspace.
+3. To generate drafts or sourcing insights, run the app in a compatible Claude Artifact session. The static version saves setup and roles in the current browser, but it cannot call Claude.
 
-When hosted elsewhere (for example GitHub Pages), that runtime is not present:
-
-- Setup, roles and JDs still work and are saved in the browser (localStorage).
-- The **Draft InMail** and **Sourcing insights** buttons show a message that asking Claude is not available, because there is no Claude connection on a static site. To make them work outside Claude, you would replace the `askJSON` function with a call to your own backend that calls the Anthropic API (never put an API key in a public page).
+**Stack:** HTML, CSS, vanilla JavaScript and the Claude Artifact runtime. The runtime uses `claude.use("sample")` for AI and `claude.use("db")` / `claude.use("user")` for account sync. To connect a standalone deployment to an AI API, replace `askJSON` with a call to your own backend; never put an API key in a public page.
 
 ## Data handling
 
-The app starts with empty company and role fields. Candidate text can be saved in the current browser. In a compatible Claude Artifact session, the AI drafting feature sends the candidate text and job description you provide to Claude. Use synthetic examples for a public demo, and do not enter real candidate or company data unless you have permission to process it.
+Candidate text can be saved in the current browser. In a compatible Claude Artifact session, AI generation sends the candidate text and job description you provide to Claude. Use synthetic examples for demos; only enter real candidate or company data if you have permission to process it.
